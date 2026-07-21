@@ -1,4 +1,31 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path=".gitattributes" />
+    <File Path="AGENTS.md" />
+    <File Path="CLAUDE.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/ai/">
+    <File Path="ai/README.md" />
+  </Folder>
+  <Folder Name="/ai/rules/">
+    <File Path="ai/rules/build-and-test.md" />
+    <File Path="ai/rules/conventions.md" />
+    <File Path="ai/rules/project.md" />
+  </Folder>
+  <Folder Name="/ai/skills/">
+    <File Path="ai/skills/README.md" />
+    <File Path="ai/skills/add-navigation.md" />
+    <File Path="ai/skills/add-page.md" />
+    <File Path="ai/skills/engine-internals.md" />
+    <File Path="ai/skills/implement-lifecycle.md" />
+    <File Path="ai/skills/troubleshoot-navigation.md" />
+    <File Path="ai/skills/use-intents.md" />
+    <File Path="ai/skills/write-tests.md" />
+  </Folder>
   <Folder Name="/sample/">
     <Project Path="sample/Nalu.Reactor.Navigation.Sample.csproj" />
   </Folder>
