@@ -1,4 +1,4 @@
-using System.Reflection;
+using System.Runtime.CompilerServices;
 using Nalu.Interfaces;
 using Nalu.Internals;
 
@@ -8,7 +8,10 @@ namespace Nalu.ShellInfo;
 
 internal class ShellContentProxy(ShellContent content, IShellSectionProxy parent) : IShellContentProxy
 {
-    private static readonly PropertyInfo _shellContentCacheProperty = typeof(ShellContent).GetProperty("ContentCache", BindingFlags.Instance | BindingFlags.NonPublic)!;
+    // ShellContent.ContentCache is internal; use an UnsafeAccessor (AOT-friendly) to invoke its setter
+    // so the cached Page is released when the content is destroyed.
+    [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "set_ContentCache")]
+    private static extern void SetContentCache(ShellContent content, Page? value);
 
     public ShellContent Content => content;
     public string SegmentName => content.Route;
@@ -25,6 +28,6 @@ internal class ShellContentProxy(ShellContent content, IShellSectionProxy parent
         }
 
         PageNavigationContext.Dispose(page);
-        _shellContentCacheProperty.SetValue(content, null);
+        SetContentCache(content, null);
     }
 }

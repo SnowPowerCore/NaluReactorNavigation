@@ -32,7 +32,8 @@ public static class DisconnectHandlerHelper
     // [UnsafeAccessor("Microsoft.Maui.Platform.ViewExtensions", UnsafeAccessorKind.StaticMethod, Name = "OnUnloaded")]
     // internal static IDisposable OnUnloaded(IElement element, Action action)
 
-    // .NET9 we have to use reflection
+    // .NET9 we have to use reflection because ViewExtensions is a static class and
+    // UnsafeAccessor cannot name a static class as its type marker (CS0721).
     private static readonly Func<IElement, Action, IDisposable>? _onUnloaded =
         typeof(Microsoft.Maui.Platform.ViewExtensions).GetMethod(
             "OnUnloaded",

@@ -7,6 +7,9 @@
 		<SingleProject>true</SingleProject>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+		<IsAotCompatible>true</IsAotCompatible>
 
 		<PackageId>NaluNavigation.Reactor</PackageId>
 		<Description>.NET MAUI developer utilities</Description>
@@ -14,9 +17,6 @@
 		<PackageTags>MAUI, .NET MAUI, MauiReactor, Nalu, Nalu.Navigation, Navigation</PackageTags>
 		<RootNamespace>Nalu</RootNamespace>
 		<NoWarn>NU5129</NoWarn>
-		<ProduceReferenceAssembly>true</ProduceReferenceAssembly>
-		<IsAotCompatible>true</IsAotCompatible>
-		<ProduceReferenceAssembly>true</ProduceReferenceAssembly>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">12.2</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
