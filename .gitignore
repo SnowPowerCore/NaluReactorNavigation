@@ -1,0 +1,20 @@
+## .NET / Visual Studio
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+.vs/
+
+## macOS / Windows
+.DS_Store
+Thumbs.db
+
+## Rider / VS Code
+.idea/
+*.log
+
+## Build outputs
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+TestResults.xml

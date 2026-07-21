@@ -1,0 +1,28 @@
+<Project>
+  <PropertyGroup>
+    <MauiVersion>9.0.10</MauiVersion>
+    <ReactorVersion>3.0.16</ReactorVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Maui.Controls" Version="9.0.120" />
+
+    <!-- MS DI / logging used by the library engine -->
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
+
+    <!-- MauiReactor (the reactive UI framework this library integrates with) -->
+    <PackageVersion Include="Reactor.Maui" Version="3.0.40" />
+
+    <!-- Convenience for the sample app -->
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="9.0.0" />
+
+    <!-- Test packages -->
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageVersion Include="xunit.v3" Version="3.0.0" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.0.2" />
+    <PackageVersion Include="NSubstitute" Version="5.3.0" />
+    <PackageVersion Include="NSubstitute.Analyzers.CSharp" Version="1.0.17" />
+    <PackageVersion Include="FluentAssertions" Version="8.2.0" />
+  </ItemGroup>
+</Project>

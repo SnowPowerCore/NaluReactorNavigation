@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/sample/">
+    <Project Path="sample/Nalu.Reactor.Navigation.Sample.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Nalu.Reactor.Navigation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nalu.Reactor.Navigation.Tests.csproj" />
+  </Folder>
+</Solution>
