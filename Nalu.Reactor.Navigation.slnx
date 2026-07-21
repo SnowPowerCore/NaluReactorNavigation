@@ -26,6 +26,22 @@
     <File Path="ai/skills/use-intents.md" />
     <File Path="ai/skills/write-tests.md" />
   </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/Home.md" />
+    <File Path="docs/_Sidebar.md" />
+    <File Path="docs/_Footer.md" />
+    <File Path="docs/Installation.md" />
+    <File Path="docs/Getting-Started.md" />
+    <File Path="docs/Configuration.md" />
+    <File Path="docs/Page-Registration.md" />
+    <File Path="docs/Navigation.md" />
+    <File Path="docs/Tabs-and-Flyout.md" />
+    <File Path="docs/Lifecycle-Hooks.md" />
+    <File Path="docs/Navigation-Intents.md" />
+    <File Path="docs/Best-Practices.md" />
+    <File Path="docs/Troubleshooting.md" />
+    <File Path="docs/Sample-App.md" />
+  </Folder>
   <Folder Name="/sample/">
     <Project Path="sample/Nalu.Reactor.Navigation.Sample.csproj" />
   </Folder>
