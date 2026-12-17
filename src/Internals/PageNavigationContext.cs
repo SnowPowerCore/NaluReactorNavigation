@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using MauiReactor;
 using Page = Microsoft.Maui.Controls.Page;
 
@@ -5,6 +6,19 @@ namespace Nalu.Internals;
 
 internal sealed class PageNavigationContext : IDisposable
 {
+    /// <summary>
+    /// Tracks every live component-backed <see cref="TemplateHost" /> created by Nalu so that hot
+    /// reload can invalidate them on demand. The key is the host (held strongly to prevent
+    /// premature GC while the page is alive); the value is a weak reference to the component.
+    /// </summary>
+    /// <remarks>
+    /// MauiReactor's <c>TemplateHost</c> does not subscribe to its internal
+    /// <c>HotReloadTypeLoader.AssemblyChangedEvent</c> (unlike <c>PageHost&lt;T&gt;</c>,
+    /// <c>ReactorApplicationHost</c> and <c>ComponentHostNode</c>), so Nalu maintains this registry
+    /// so a <c>MetadataUpdateHandler</c> in the app can invalidate Nalu-hosted pages.
+    /// </remarks>
+    private static readonly ConcurrentDictionary<TemplateHost, WeakReference<Component?>> _liveHosts = new();
+
     private TemplateHost? _componentHost;
     private readonly WeakReference<Component?> _componentRef = new(null);
     private readonly Type? _componentType;
@@ -21,6 +35,11 @@ internal sealed class PageNavigationContext : IDisposable
         _componentRef.SetTarget(component);
         _componentType = component?.GetType();
         _componentHost = componentHost;
+
+        if (componentHost is not null)
+        {
+            _liveHosts[componentHost] = new WeakReference<Component?>(component);
+        }
     }
 
     public IServiceScope ServiceScope => _serviceScope ?? throw new ObjectDisposedException(nameof(PageNavigationContext));
@@ -110,10 +129,19 @@ internal sealed class PageNavigationContext : IDisposable
             // the GC in Gen 0/1, rather than staying alive until the TemplateHost itself
             // reaches Gen 2.
             TemplateHostAccessors.GetRoot(host) = null;
+
+            // Remove from the hot-reload live-host registry.
+            _liveHosts.TryRemove(host, out _);
         }
         _componentHost = null;
 
         _serviceScope?.Dispose();
         _serviceScope = null;
     }
+
+    /// <summary>
+    /// Returns a snapshot of every live component-backed <see cref="TemplateHost" /> for hot reload.
+    /// </summary>
+    internal static IReadOnlyCollection<TemplateHost> GetLiveHosts()
+        => _liveHosts.Keys.ToArray();
 }

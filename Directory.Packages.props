@@ -1,21 +1,21 @@
 <Project>
   <PropertyGroup>
-    <MauiVersion>9.0.10</MauiVersion>
-    <ReactorVersion>3.0.16</ReactorVersion>
+    <MauiVersion>10.0.130</MauiVersion>
+    <ReactorVersion>4.0.19</ReactorVersion>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageVersion Include="Microsoft.Maui.Controls" Version="9.0.120" />
+    <PackageVersion Include="Microsoft.Maui.Controls" Version="10.0.130" />
 
     <!-- MS DI / logging used by the library engine -->
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
 
     <!-- MauiReactor (the reactive UI framework this library integrates with) -->
-    <PackageVersion Include="Reactor.Maui" Version="3.0.40" />
+    <PackageVersion Include="Reactor.Maui" Version="4.0.19" />
 
     <!-- Convenience for the sample app -->
-    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="9.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.0" />
 
     <!-- Test packages -->
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
